@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disaster Rescue Agencies in Tamil Nadu</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        #map { height: 500px; width: 100%; }
+        #showAlertBtn, #callAlertBtn { margin: 10px; padding: 8px 16px; font-size: 16px; }
+    </style>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <h3>Disaster Rescue Agencies in Tamil Nadu</h3>
+    <button id="showAlertBtn" onclick="showAlert()">Show Rescue Agencies</button>
+    <div id="map"></div>
+    <button id="callAlertBtn" onclick="alertRescueAgency()">Alert Rescue Agency</button>
+
+    <script>
+        // Initialize the map centered on Tamil Nadu
+        var map = L.map('map').setView([10.7905, 78.7047], 8);
+
+        // Load and display the map from OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Array of rescue agencies with their locations and names
+        var rescueAgencies = [
+            { location: [13.0827, 80.2707], name: 'Rescue Agency in Chennai' },
+            { location: [11.0168, 76.9558], name: 'Rescue Agency in Coimbatore' },
+            { location: [9.9252, 78.1198], name: 'Rescue Agency in Madurai' },
+            { location: [8.7139, 77.7567], name: 'Rescue Agency in Tirunelveli' },
+            { location: [11.9416, 79.8083], name: 'Rescue Agency in Puducherry' }
+        ];
+
+        // Loop through the rescueAgencies array and add each marker
+        rescueAgencies.forEach(function(agency) {
+            L.marker(agency.location).addTo(map)
+                .bindPopup(agency.name);
+        });
+
+        // Show alert with list of rescue agencies when "Show Rescue Agencies" button is clicked
+        function showAlert() {
+            let agencyList = "Rescue Agencies:\n";
+            rescueAgencies.forEach(function(agency) {
+                agencyList += "- " + agency.name + "\n";
+            });
+            alert(agencyList);
+        }
+
+        // Function to initiate call and alert message when "Alert Rescue Agency" button is clicked
+        function alertRescueAgency() {
+            alert("Disaster occurred in Perundurai. Calling the rescue agency...");
+            window.location.href = "tel:+9043898589"; // Initiates the call on mobile devices
+        }
+    </script>
+</body>
+</html>
